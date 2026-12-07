@@ -9,7 +9,7 @@ Here is what the setup gives you:
 - **A dark, easy-on-the-eyes color theme.** It uses the Gruvbox colors.
 - **Fast file search.** You can find a file by typing part of its name, or search for a word across the whole project.
 - **A file tree on the side**, so you can browse folders the way you would in a regular file manager.
-- **Help while you type code.** The editor suggests words as you type, shows mistakes as you make them, and lets you jump to where something is defined. This works for Python, TypeScript and JavaScript, Lua, HTML, JSON, Tailwind CSS and Terraform.
+- **Help while you type code.** The editor suggests words as you type, shows mistakes as you make them, and lets you jump to where something is defined. This works for Python, TypeScript and JavaScript, Lua, HTML, JSON, Tailwind CSS, Terraform and Swift.
 - **Automatic tidying when you save.** Files are neatly formatted every time you save them. You can switch this off with `,tf` if it gets in the way.
 - **Git markers in the margin**, which show the lines you have added, changed or removed since your last commit.
 - **GitHub Copilot**, which suggests whole lines of code as you type.
@@ -25,10 +25,12 @@ You need Neovim version 0.11 or newer. The steps below assume a Mac with [Homebr
 
 ```sh
 xcode-select --install
-brew install neovim git ripgrep node
+brew install neovim git ripgrep node tree-sitter
 ```
 
-The first command installs Apple's developer tools, which some add-ons need in order to build themselves. Ripgrep makes searching across a project fast. Node.js is needed by Copilot and by several of the coding helpers.
+The first command installs Apple's developer tools, which some add-ons need in order to build themselves. Ripgrep makes searching across a project fast. Node.js is needed by Copilot and by several of the coding helpers. The `tree-sitter` tool is needed to build the Swift color highlighting.
+
+For Swift, you also need Xcode (or the Swift toolchain), version 16 or newer. It provides the Swift coding helper (`sourcekit-lsp`) and the Swift formatter. For an Xcode project (not a Swift package), run `brew install xcode-build-server` and then `xcode-build-server config -project <Name>.xcodeproj -scheme <Scheme>` in the project folder, so the helper can find code across files.
 
 **2. Install a Nerd Font and choose it in your terminal settings.**
 

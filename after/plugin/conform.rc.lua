@@ -11,6 +11,9 @@ conform.setup({
 		typescript = { "prettierd", "prettier", stop_after_first = true },
 		javascriptreact = { "prettierd", "prettier", stop_after_first = true },
 		typescriptreact = { "prettierd", "prettier", stop_after_first = true },
+		-- `swift format` (swift-format bundled with Swift 6 / Xcode 16+). Reads a
+		-- .swift-format file from the project if present.
+		swift = { "swift" },
 		yaml = { "yamlfmt" },
 		json = { "prettierd", "prettier", stop_after_first = true },
 	},

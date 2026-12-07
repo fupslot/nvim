@@ -66,8 +66,18 @@ vim.lsp.config("ts_ls", {
   end,
 })
 
--- Enable every server Mason installs (see mason.rc.lua).
+-- sourcekit: Swift (and Objective-C) LSP. Ships with Xcode / the Swift
+-- toolchain, so it is not installed by Mason. The default config also claims
+-- c/cpp; keep those free for clangd. Xcode projects need a buildServer.json
+-- (generate with xcode-build-server) for cross-file navigation; SwiftPM
+-- packages work out of the box.
+vim.lsp.config("sourcekit", {
+  filetypes = { "swift", "objc", "objcpp" },
+})
+
+-- Enable every server Mason installs (see mason.rc.lua), plus sourcekit.
 vim.lsp.enable({
+  "sourcekit",
   "html",
   "lua_ls",
   "jsonls",

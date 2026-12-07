@@ -44,6 +44,7 @@ ts.setup {
     "typescript",
     "javascript",
     "lua",
+    "swift", -- generated from grammar: needs the tree-sitter CLI and node
     "terraform",
     "vimdoc"
   }
